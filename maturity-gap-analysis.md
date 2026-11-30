@@ -15,15 +15,15 @@
 | Reusability | L2 | 2.0 | Agents, skills and prompts are versioned as contracts in `.github/` of four repositories (web, mobile, UX web, UX mobile) and every QA uses the same ones; a contract test checks agents against the code on every change. There is no automatic improvement loop that updates agents or prompts from results, and reusable prompts outside the frameworks (like the Kata 2 template) live in a personal repo, not a team location. Rated L2 rather than L3 because the "auto improvement loops" part of L3 is not met. |
 | AI Champions | L2 | 2.0 | Two designated AI Champions: Karina Medina (QA Automation) and Christian Oviedo (Lead Solution Architect). The QA lead, the program/delivery managers and the functional testers the factory is built for have no Champion of their own, and there is no Champions network beyond the team. |
 | Performance Tracking | L2 | 2.0 | Throughput is measured in Azure DevOps Boards (10 → 25–34 test cases per QA per sprint, PI6 vs PI7) and quality in Azure Pipelines (85% of 270 E2E Web scenarios green, 90.43% coverage). AI cost is tracked in GitHub Copilot AI Credits from the bank's usage report (5,000/month assigned), but per user, not per test case. Cycle time (1–2 days → 2–3 test cases/day) and hours saved (113 h per QA per sprint) are team estimates, and there is no regular review cadence — so not L3. |
-| DAU | L3 | 3.0 | 8 of 8 team members (100%) use AI daily, measured with a team survey answered by everyone (GitHub Copilot: 8, Microsoft 365 Copilot: 5). The figure comes from one survey (November 2026), not from continuous tool telemetry. |
-| **Average** | | **2.4** (12.0 ÷ 5) | |
+| DAU | L2 | 2.0 | 8 of 8 team members (100%) reported daily AI use in a team survey answered by everyone in November 2026 (GitHub Copilot: 8, Microsoft 365 Copilot: 5). The figure comes from one point-in-time survey, not from continuous tool telemetry, so sustained daily use above 80% is not yet proven; scored L2 after peer review (was L3 in v1.0). |
+| **Average** | | **2.2** (11.0 ÷ 5) | |
 | **Overall Level** | **L2** | | L1 = 1.0–1.9 / L2 = 2.0–2.9 / L3 = 3.0 |
 
 ---
 
 ## Gap Analysis
 
-All gaps found: Performance Tracking (estimates instead of measurements, no review cadence), AI Champions (only 2, no coverage of non-automation roles), Reusability (no improvement loop, prompts outside the frameworks not in a team location). The two most damaging for delivery are below.
+All gaps found: Performance Tracking (estimates instead of measurements, no review cadence), AI Champions (only 2, no coverage of non-automation roles), Reusability (no improvement loop, prompts outside the frameworks not in a team location), DAU (survey-based, no continuous telemetry; can be closed with the bank's daily GitHub Copilot usage report as part of Step 1). The two most damaging for delivery are below.
 
 ### Gap 1
 
@@ -69,16 +69,16 @@ All gaps found: Performance Tracking (estimates instead of measurements, no revi
 
 ## Peer Review
 
-**Reviewer:** [Name — Role]
-**Date reviewed:** YYYY-MM-DD
+**Reviewer:** Nadia Ocampos — Senior QA Automation Engineer
+**Date reviewed:** 2026-11-30
 
 | Review question | Reviewer answer |
 |---|---|
-| Is the evidence for each dimension specific and observable — not aspirational? | [One sentence] |
-| Which score do you challenge, and why? | [At least one — dimension, proposed alternative score, reason] |
-| Is each root cause a structural/behavioural cause — not a symptom? | Yes / No — [one sentence] |
-| Are the success metrics measurable without asking the author? | Yes / No — [one sentence] |
-| Would you sign off on this plan as a teammate? | Yes / No — [one sentence] |
+| Is the evidence for each dimension specific and observable — not aspirational? | Most of the evidence is concrete and observable in tools, repos, and metrics, except for DAU, which relies on a single point-in-time survey rather than ongoing telemetry. |
+| Which score do you challenge, and why? | I challenge DAU (currently 3.0 / L3) and propose 2.0 / L2, because a one-off November survey shows daily usage at that moment but does not prove sustained, continuous daily adoption through tool telemetry. |
+| Is each root cause a structural/behavioural cause — not a symptom? | Yes — missing work-item cycle timestamps, no recurring metrics review cadence, informal Champion assignment, and lack of dedicated coaching time are structural and behavioural causes rather than surface symptoms. |
+| Are the success metrics measurable without asking the author? | Yes — anyone can verify the "AI Flow Time" dashboard data, the committed review minutes file, the Champions list in the repo, and the decision log entries independently. |
+| Would you sign off on this plan as a teammate? | Yes — the gaps are honest, well-prioritized for delivery, and the 30-day actions are practical and testable. |
 
 ---
 
@@ -87,4 +87,4 @@ All gaps found: Performance Tracking (estimates instead of measurements, no revi
 | Version | Date | Change | Author |
 |---|---|---|---|
 | 1.0 | 2026-11-30 | Initial commit | Karina Medina |
-| 1.1 | YYYY-MM-DD | Post-review update | Karina Medina |
+| 1.1 | 2026-11-30 | Post-review update after review by Nadia Ocampos (2026-11-30): DAU changed from L3 (3.0) to L2 (2.0) as challenged by the reviewer; average 2.4 → 2.2; overall level unchanged (L2). | Karina Medina |
